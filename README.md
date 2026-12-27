@@ -1,9 +1,10 @@
 # testover
 
-Daily Linux and DevOps tests, part of [Studia](https://himanshu-mamgain.github.io/studia/).
+Tests for everything you are learning, part of [Studia](https://himanshu-mamgain.github.io/studia/).
 
-**On the web: https://himanshu-mamgain.github.io/testover/** — one test a day, multiple choice and
-typed commands, every question based on a real interview report (linked on the question), with charts
+**On the web: https://himanshu-mamgain.github.io/testover/** — tests in tracks (Linux and DevOps,
+system design from Structura, databases from Schemata, DSA from DSA Atlas), multiple choice and
+typed answers, every question based on a real interview report (linked on the question), with charts
 of your scores. Sign in with your Studia account to keep results on every device.
 
 ## In your terminal
@@ -20,22 +21,24 @@ cd sandbox/day01         # do the tasks here
 
 Get new days with `git pull`. Scores are saved locally in `results.log`.
 
-| Day | Topic | Test |
-|-----|-------|------|
-| 1 | Filesystem navigation (web: Linux basics and filesystem navigation) | ready |
-| 2 | File operations (web: file operations, links and inodes) | ready |
-| 3 | Reading files | |
-| 4 | Searching | |
-| 5 | Permissions | |
-| 6 | Users and groups | |
-| 7 | Revision and practice | |
-| 8 | Processes | |
-| 9 | Services and logs | |
-| 10 | Networking | |
-| 11 | Disk and memory | |
-| 12 | Package management | |
-| 13 | Pipes and redirection | |
-| 14 | Bash scripting | |
+The Linux and DevOps track (all 14 days are on the web; the terminal has labs for days 1 and 2):
+
+| Day | Topic | Web | Lab |
+|-----|-------|-----|-----|
+| 1 | Linux basics and filesystem navigation | ready | ready |
+| 2 | File operations, links and inodes | ready | ready |
+| 3 | Reading files | ready | |
+| 4 | Searching | ready | |
+| 5 | Permissions | ready | |
+| 6 | Users and groups | ready | |
+| 7 | Revision and practice | ready | |
+| 8 | Processes | ready | |
+| 9 | Services and logs | ready | |
+| 10 | Networking | ready | |
+| 11 | Disk and memory | ready | |
+| 12 | Package management | ready | |
+| 13 | Pipes and redirection | ready | |
+| 14 | Bash scripting | ready | |
 
 ## Developing the website
 

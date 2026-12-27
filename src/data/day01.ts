@@ -1,4 +1,7 @@
+import { builds } from './basis'
 import type { Day } from './types'
+
+const TERM = 'AlphaGrep’s DevOps round was hands-on in a shared terminal: you have to move around without thinking.'
 
 const NOERR = "(?: 2>\\s?/dev/null)?" // "2>/dev/null" hides "Permission denied" lines
 
@@ -109,6 +112,62 @@ export const day01: Day = {
       answer: 1,
       explain: 'Daemons are background service processes, often started at boot by systemd. Their names often end in "d": sshd is the SSH daemon, dockerd the Docker daemon.',
       basis: [{ report: 'justdial', kind: 'asked' }],
+    },
+    {
+      id: 'd1-pwd',
+      kind: 'typed',
+      topic: 'Moving around',
+      prompt: 'You SSH into a server and are not sure which folder you are in. Type the command that prints it.',
+      placeholder: 'a command',
+      answer: 'pwd',
+      accept: [/pwd/, /pwd -P/, /echo \$PWD/],
+      examples: { right: ['pwd', 'pwd -P', 'echo $PWD'], wrong: ['ls', 'cd', 'whoami'] },
+      explain: '`pwd` (print working directory) prints your current folder as an absolute path, such as `/home/himanshu`. `pwd -P` shows the real path when you entered through a symlink.',
+      basis: [builds('alphagrep', TERM)],
+    },
+    {
+      id: 'd1-ls-la',
+      kind: 'typed',
+      topic: 'Moving around',
+      prompt: 'Type the command that lists everything in the current folder in long format, including hidden files such as .env.',
+      placeholder: 'a command',
+      answer: 'ls -la',
+      accept: [/ls -(?:la|al|lA|Al|lah|lha|alh|ahl|hla|hal)/, /ls -l -a/, /ls -a -l/],
+      examples: { right: ['ls -la', 'ls -al', 'ls -lah', 'ls -l -a'], wrong: ['ls', 'ls -l', 'ls -a', 'ls -h'] },
+      explain: '`-l` is the long format (permissions, owner, size, date) and `-a` shows hidden files, whose names start with a dot. `-h` adds readable sizes such as 4.0K. `-A` is like `-a` without `.` and `..`.',
+      basis: [builds('alphagrep', TERM)],
+    },
+    {
+      id: 'd1-cd-dash',
+      kind: 'mcq',
+      topic: 'Moving around',
+      prompt: 'You were in /etc/nginx, then ran cd /var/log/nginx. What does cd - do now?',
+      options: ['Goes to your home folder', 'Goes back to /etc/nginx, the previous folder', 'Goes up one level to /var/log', 'Goes to /'],
+      answer: 1,
+      explain: '`cd -` swaps between the last two folders, handy when you go back and forth between a config folder and a log folder. `cd` alone or `cd ~` goes home; `cd ..` goes up one level.',
+      basis: [builds('alphagrep', TERM)],
+    },
+    {
+      id: 'd1-mkdir-p',
+      kind: 'typed',
+      topic: 'Creating',
+      prompt: 'Type one command that creates project/src/utils, including project and src, which do not exist yet.',
+      placeholder: 'a command',
+      answer: 'mkdir -p project/src/utils',
+      accept: [/mkdir -p(?:v)? project\/src\/utils\/?/, /mkdir --parents project\/src\/utils\/?/],
+      examples: { right: ['mkdir -p project/src/utils', 'mkdir -pv project/src/utils'], wrong: ['mkdir project/src/utils', 'mkdir -r project/src/utils', 'touch project/src/utils'] },
+      explain: '`-p` (parents) makes every missing folder on the way, and does not complain if they already exist, which makes it safe in scripts. Without it, mkdir fails because project does not exist.',
+      basis: [builds('alphagrep', TERM)],
+    },
+    {
+      id: 'd1-touch',
+      kind: 'mcq',
+      topic: 'Creating',
+      prompt: 'What does touch app.log do if app.log already exists?',
+      options: ['Empties it', 'Deletes and recreates it', 'Updates its modified time and leaves the content alone', 'Fails with "file exists"'],
+      answer: 2,
+      explain: '`touch` creates an empty file if there is none, and otherwise only updates its timestamps. To empty a file, use `> app.log` or `truncate -s 0 app.log`.',
+      basis: [builds('alphagrep', TERM)],
     },
     {
       id: 'd1-root-dirs',

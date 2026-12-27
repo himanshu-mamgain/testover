@@ -4,6 +4,9 @@
 
 export interface Attempt {
   id: string
+  /** The track (subject). Attempts saved before tracks existed have none: they are Linux. */
+  track?: string
+  /** The test's number within its track (the day, for a daily plan). */
   day: number
   /** When it was finished (ms since 1970). */
   at: number
@@ -69,10 +72,14 @@ if (typeof window !== 'undefined') {
 
 export const newId = () => (crypto.randomUUID?.() ?? `${Date.now()}-${Math.random().toString(36).slice(2)}`)
 
-/** Best percentage per day, for the chart. */
-export function bestByDay(p: Progress): Map<number, number> {
+export const trackOf = (a: Attempt) => a.track ?? 'linux'
+export const attemptsOf = (p: Progress, track: string) => p.attempts.filter((a) => trackOf(a) === track)
+export const pctOf = (a: Attempt) => (a.total ? Math.round((a.score / a.total) * 100) : 0)
+
+/** Best percentage per test of one track, for the chart. */
+export function bestByTest(p: Progress, track: string): Map<number, number> {
   const best = new Map<number, number>()
-  for (const a of p.attempts) {
+  for (const a of attemptsOf(p, track)) {
     const pct = a.total ? Math.round((a.score / a.total) * 100) : 0
     best.set(a.day, Math.max(best.get(a.day) ?? 0, pct))
   }

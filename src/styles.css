@@ -533,3 +533,32 @@ footer {
   padding: 3px 10px;
   color: var(--muted);
 }
+.section-title {
+  margin: 22px 0 10px;
+}
+.track {
+  border-top: 4px solid var(--line);
+}
+.meter {
+  height: 8px;
+  border-radius: 8px;
+  background: var(--code-bg);
+  overflow: hidden;
+  margin: 6px 0 4px;
+}
+.meter span {
+  display: block;
+  height: 100%;
+}
+.crumbs {
+  margin: 0 0 10px;
+}
+.crumbs a {
+  color: var(--muted);
+}
+.option {
+  white-space: pre-wrap;
+}
+.option code {
+  white-space: pre-wrap;
+}

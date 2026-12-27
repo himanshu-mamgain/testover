@@ -1,20 +1,21 @@
 import { useSyncExternalStore } from 'react'
-import { DAYS, PLAN } from '../data'
-import { bestByDay, getProgress, subscribe } from '../progress'
-import { AttemptsChart, BestByDayChart } from './Chart'
+import { TRACKS, trackById } from '../data/tracks'
+import { attemptsOf, bestByTest, getProgress, pctOf, subscribe, trackOf } from '../progress'
+import { AttemptsChart } from './Chart'
 
-export function Home({ onStart }: { onStart: (day: number) => void }) {
+/** All tracks: what you are testing yourself on, and how it is going. */
+export function Home({ onTrack }: { onTrack: (id: string) => void }) {
   const progress = useSyncExternalStore(subscribe, getProgress)
-  const best = bestByDay(progress)
-  const ready = new Set(DAYS.map((d) => d.day))
   const taken = progress.attempts.length
-  const avg = taken ? Math.round(progress.attempts.reduce((s, a) => s + (a.total ? a.score / a.total : 0), 0) / taken * 100) : 0
+  const avg = taken ? Math.round(progress.attempts.reduce((s, a) => s + pctOf(a), 0) / taken) : 0
+  const questions = TRACKS.reduce((s, t) => s + t.tests.reduce((n, d) => n + d.questions.length, 0), 0)
   return (
     <>
       <section className="hero">
-        <h1>Linux fundamentals, one test a day</h1>
+        <h1>Test what you learn, every day</h1>
         <p>
-          Every question comes from a real interview report: Amazon, IBM, Wipro, JustDial, Allstate. Answer by picking an option or by typing the command, then read why, and the line to say in the interview.
+          One place for every subject you are studying: the Linux and DevOps plan, system design from Structura, databases from Schemata and DSA from DSA Atlas.
+          Questions come from real interview reports, linked on each one. Pick an option or type the answer, then read why, and what to say in the interview.
         </p>
       </section>
 
@@ -25,54 +26,60 @@ export function Home({ onStart }: { onStart: (day: number) => void }) {
             <span className="muted small">tests taken</span>
           </div>
           <div>
-            <strong>{best.size}</strong>
-            <span className="muted small">of {PLAN.length} days done</span>
+            <strong>{questions}</strong>
+            <span className="muted small">questions ready</span>
           </div>
           <div>
             <strong>{taken ? `${avg}%` : '–'}</strong>
             <span className="muted small">average score</span>
           </div>
         </div>
-        <h2>Best score per day</h2>
-        <BestByDayChart plan={PLAN} best={best} ready={ready} />
         {taken > 1 && (
           <>
-            <h2>Every attempt</h2>
-            <AttemptsChart attempts={progress.attempts} />
+            <h2>Your scores over time</h2>
+            <AttemptsChart attempts={progress.attempts} seriesOf={(a) => trackById(trackOf(a))?.name ?? trackOf(a)} colorOf={(name) => TRACKS.find((t) => t.name === name)?.color} />
           </>
         )}
       </section>
 
+      <h2 className="section-title">Tracks</h2>
       <section className="days">
-        {DAYS.map((day) => {
-          const b = best.get(day.day)
+        {TRACKS.map((t) => {
+          const best = bestByTest(progress, t.id)
+          const tried = attemptsOf(progress, t.id).length
+          const ready = t.tests.length
+          const done = [...best.keys()].filter((n) => t.tests.some((d) => d.day === n)).length
           return (
-            <article key={day.day} className="day card">
-              <p className="eyebrow">Day {day.day}</p>
-              <h3>{day.title}</h3>
-              <p className="small">{day.summary}</p>
-              <p className="muted small">
-                {day.questions.length} questions · {day.questions.filter((q) => q.kind === 'typed').length} typed{b !== undefined ? ` · best ${b}%` : ''}
+            <article key={t.id} className={ready ? 'day card track' : 'day card track planned'} style={{ borderTopColor: t.color }}>
+              <p className="eyebrow" style={{ color: t.color }}>
+                {t.source.url ? (
+                  <a href={t.source.url} target="_blank" rel="noreferrer" style={{ color: t.color }}>
+                    {t.source.label}
+                  </a>
+                ) : (
+                  t.source.label
+                )}
               </p>
-              <button className="btn primary" onClick={() => onStart(day.day)}>
-                {b === undefined ? 'Take the test' : 'Take it again'}
-              </button>
-              <p className="muted small lab">
-                Hands-on lab: <code>./testover.sh start {day.day}</code>
-              </p>
+              <h3>{t.name}</h3>
+              <p className="small">{t.blurb}</p>
+              {ready ? (
+                <>
+                  <div className="meter" aria-label={`${done} of ${ready} tests done`}>
+                    <span style={{ width: `${(done / ready) * 100}%`, background: t.color }} />
+                  </div>
+                  <p className="muted small">
+                    {done} of {ready} {t.unit.toLowerCase()}s done · {tried} attempts
+                  </p>
+                  <button className="btn primary" onClick={() => onTrack(t.id)}>
+                    Open
+                  </button>
+                </>
+              ) : (
+                <p className="muted small">Tests coming next, from the topics you study there.</p>
+              )}
             </article>
           )
         })}
-      </section>
-      <section className="card">
-        <h2>Coming next</h2>
-        <ul className="next-days">
-          {PLAN.filter((p) => !ready.has(p.day)).map((p) => (
-            <li key={p.day}>
-              Day {p.day}: {p.title}
-            </li>
-          ))}
-        </ul>
       </section>
     </>
   )

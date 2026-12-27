@@ -1,6 +1,7 @@
 import { useMemo, useRef, useState } from 'react'
 import { checkTyped } from '../check'
 import { REPORTS } from '../data/reports'
+import type { Track } from '../data/tracks'
 import type { Day, Question } from '../data/types'
 import { addAttempt, newId, type Attempt } from '../progress'
 import { TopicChart } from './Chart'
@@ -39,7 +40,7 @@ function Basis({ q }: { q: Question }) {
 
 type Answer = { given: string; right: boolean }
 
-export function Quiz({ day, onHome }: { day: Day; onHome: () => void }) {
+export function Quiz({ track, day, onHome }: { track: Track; day: Day; onHome: () => void }) {
   const [index, setIndex] = useState(0)
   const [answers, setAnswers] = useState<Record<string, Answer>>({})
   const [typed, setTyped] = useState('')
@@ -70,6 +71,7 @@ export function Quiz({ day, onHome }: { day: Day; onHome: () => void }) {
     }
     const attempt: Attempt = {
       id: newId(),
+      track: track.id,
       day: day.day,
       at: Date.now(),
       score: day.questions.filter((x) => answers[x.id]?.right).length,
@@ -95,7 +97,9 @@ export function Quiz({ day, onHome }: { day: Day; onHome: () => void }) {
     const wrong = day.questions.filter((x) => done.wrong.includes(x.id))
     return (
       <section className="card">
-        <p className="eyebrow">Day {day.day} · results</p>
+        <p className="eyebrow">
+          {track.name} · {track.unit} {day.day} · results
+        </p>
         <h1>
           {done.score}/{done.total} <span className="muted">({pct}%)</span>
         </h1>
@@ -126,7 +130,7 @@ export function Quiz({ day, onHome }: { day: Day; onHome: () => void }) {
             Take it again
           </button>
           <button className="btn" onClick={onHome}>
-            All days
+            Back to {track.name}
           </button>
         </div>
       </section>
@@ -138,7 +142,7 @@ export function Quiz({ day, onHome }: { day: Day; onHome: () => void }) {
     <section className="card">
       <div className="quiz-top">
         <p className="eyebrow">
-          Day {day.day} · {day.title}
+          {track.unit} {day.day} · {day.title}
         </p>
         <p className="muted small">
           {index + 1} of {day.questions.length}
