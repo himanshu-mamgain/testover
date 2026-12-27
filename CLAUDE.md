@@ -3,7 +3,8 @@
 Tests for everything the owner is learning, part of **Studia** (with Structura, Schemata and DSA Atlas). Two halves:
 
 - **The website** (`src/`, Vite + React + TypeScript): tests in **tracks** (`src/data/tracks.ts`): Linux and
-  DevOps (the career goal, a 14-day plan), System design (Structura), Databases (Schemata) and DSA (DSA Atlas).
+  DevOps (the career goal, a 32-day plan: days 1–14 Linux, 15–32 Git, Docker, CI/CD, Jenkins, AWS, Terraform,
+  Kubernetes, monitoring, Ansible, releases), System design (Structura), Databases (Schemata) and DSA (DSA Atlas).
   Multiple choice and typed answers, with charts of your scores per track and overall. Routes:
   `?track=<id>` and `?track=<id>&test=<n>` (old `?day=<n>` links open the Linux track). Published to GitHub Pages at
   https://himanshu-mamgain.github.io/testover/ by `.github/workflows/pages.yml` (`BASE_PATH=/testover/`).
@@ -16,6 +17,8 @@ Tests for everything the owner is learning, part of **Studia** (with Structura, 
   A question's `basis` says `asked` (the report asked it, or a close variant) or `builds-to` (you need it
   to answer a reported question; `note` says how). Never add a company without a link, never from
   memory or a "commonly asked" list. If the search finds nothing for a topic, don't invent a basis: say so.
+- **Levels**: every question has `level` (`easy`, `medium`, `hard`). A test is shown easy → hard, and must have
+  at least 20% hard and at most 45% easy (`npm test` checks). Hard means a scenario or a "why", not trivia.
 - **Typed answers**: `accept` patterns are matched against the answer after `normalise()` in
   `src/check.ts` (spaces squeezed, `"` becomes `'`, leading `sudo `/`$ ` and a trailing `;` dropped).
   Give `examples.right` and `examples.wrong`; `npm test` checks them all.
@@ -33,10 +36,10 @@ A new track: add it to `TRACKS` with its own `tests` and `plan`. Questions for t
 DSA tracks follow the same rule: a real report for each basis (Structura's `askedAt.json` links are a good start).
 Attempts store `track` (missing means `linux`).
 
-A Linux day:
+A day of the Linux and DevOps track:
 
 1. `src/data/dayNN.ts`: 10 to 20 questions, a mix of `mcq` (4 options; they are shuffled when shown)
-   and `typed`. Each has a `topic`, an `explain`, often a `sayThis`, and a `basis`.
+   and `typed`. Each has a `topic`, a `level`, an `explain`, often a `sayThis`, and a `basis`.
 2. Register it in `DAYS` in `src/data/index.ts`, with the same title as `PLAN` and the README.
 3. Optionally a terminal lab, `tests/dayNN.sh` (see day01.sh).
 4. `npm test`, `npm run build`, then a PR.

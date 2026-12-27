@@ -44,6 +44,18 @@ describe('question bank', () => {
     for (const t of TRACKS) for (const d of t.tests) expect(t.plan.some((p) => p.day === d.day), `${t.id} ${d.day}`).toBe(true)
   })
 
+  it('runs from easy to hard, with a real share of hard questions in every test', () => {
+    for (const t of TRACKS)
+      for (const d of t.tests) {
+        const n = (l: string) => d.questions.filter((q) => q.level === l).length
+        const where = `${t.id} ${d.day}`
+        expect(n('easy'), where).toBeGreaterThan(0)
+        expect(n('medium'), where).toBeGreaterThan(0)
+        expect(n('hard') / d.questions.length, `${where}: at least 20% hard`).toBeGreaterThanOrEqual(0.2)
+        expect(n('easy') / d.questions.length, `${where}: at most 45% easy`).toBeLessThanOrEqual(0.45)
+      }
+  })
+
   it('has unique track ids and a valid source link', () => {
     expect(new Set(TRACKS.map((t) => t.id)).size).toBe(TRACKS.length)
     for (const t of TRACKS) if (t.source.url) expect(t.source.url).toMatch(/^https:\/\//)

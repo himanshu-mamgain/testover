@@ -2,7 +2,7 @@ import { useMemo, useRef, useState } from 'react'
 import { checkTyped } from '../check'
 import { REPORTS } from '../data/reports'
 import type { Track } from '../data/tracks'
-import type { Day, Question } from '../data/types'
+import { LEVELS, type Day, type Question } from '../data/types'
 import { addAttempt, newId, type Attempt } from '../progress'
 import { TopicChart } from './Chart'
 import { Code } from './Code'
@@ -40,16 +40,20 @@ function Basis({ q }: { q: Question }) {
 
 type Answer = { given: string; right: boolean }
 
+/** Easy questions first, then medium, then hard; the file's order is kept within a level. */
+const byLevel = (qs: Question[]) => LEVELS.flatMap((l) => qs.filter((q) => q.level === l))
+
 export function Quiz({ track, day, onHome }: { track: Track; day: Day; onHome: () => void }) {
   const [index, setIndex] = useState(0)
   const [answers, setAnswers] = useState<Record<string, Answer>>({})
   const [typed, setTyped] = useState('')
   const [done, setDone] = useState<Attempt | null>(null)
   const [round, setRound] = useState(0)
-  const orders = useMemo(() => Object.fromEntries(day.questions.map((q) => [q.id, q.kind === 'mcq' ? shuffled(q.options.length) : []])), [day, round])
+  const questions = useMemo(() => byLevel(day.questions), [day])
+  const orders = useMemo(() => Object.fromEntries(questions.map((q) => [q.id, q.kind === 'mcq' ? shuffled(q.options.length) : []])), [day, round])
   const inputRef = useRef<HTMLInputElement>(null)
 
-  const q = day.questions[index]
+  const q = questions[index]
   const answered = q ? answers[q.id] : undefined
 
   function answer(given: string, right: boolean) {
@@ -58,13 +62,13 @@ export function Quiz({ track, day, onHome }: { track: Track; day: Day; onHome: (
 
   function next() {
     setTyped('')
-    if (index + 1 < day.questions.length) {
+    if (index + 1 < questions.length) {
       setIndex(index + 1)
       setTimeout(() => inputRef.current?.focus(), 0)
       return
     }
     const byTopic: Record<string, [number, number]> = {}
-    for (const x of day.questions) {
+    for (const x of questions) {
       const t = (byTopic[x.topic] ??= [0, 0])
       t[1] += 1
       if (answers[x.id]?.right) t[0] += 1
@@ -74,9 +78,9 @@ export function Quiz({ track, day, onHome }: { track: Track; day: Day; onHome: (
       track: track.id,
       day: day.day,
       at: Date.now(),
-      score: day.questions.filter((x) => answers[x.id]?.right).length,
-      total: day.questions.length,
-      wrong: day.questions.filter((x) => !answers[x.id]?.right).map((x) => x.id),
+      score: questions.filter((x) => answers[x.id]?.right).length,
+      total: questions.length,
+      wrong: questions.filter((x) => !answers[x.id]?.right).map((x) => x.id),
       byTopic,
     }
     addAttempt(attempt)
@@ -94,7 +98,7 @@ export function Quiz({ track, day, onHome }: { track: Track; day: Day; onHome: (
 
   if (done) {
     const pct = Math.round((done.score / done.total) * 100)
-    const wrong = day.questions.filter((x) => done.wrong.includes(x.id))
+    const wrong = questions.filter((x) => done.wrong.includes(x.id))
     return (
       <section className="card">
         <p className="eyebrow">
@@ -104,6 +108,18 @@ export function Quiz({ track, day, onHome }: { track: Track; day: Day; onHome: (
           {done.score}/{done.total} <span className="muted">({pct}%)</span>
         </h1>
         <p>{pct === 100 ? 'Perfect. Take it again tomorrow to make it stick.' : pct >= 80 ? 'Strong. Review the few you missed below.' : pct >= 50 ? 'Good start. Read the explanations below, then try again.' : 'Read the explanations below and run each command in your terminal, then try again.'}</p>
+        <p className="levels small">
+          {LEVELS.map((l) => {
+            const qs = questions.filter((x) => x.level === l)
+            if (!qs.length) return null
+            const right = qs.filter((x) => !done.wrong.includes(x.id)).length
+            return (
+              <span key={l} className={`level ${l}`}>
+                {l} {right}/{qs.length}
+              </span>
+            )
+          })}
+        </p>
         <h2>By topic</h2>
         <TopicChart byTopic={done.byTopic} />
         {wrong.length > 0 && (
@@ -145,13 +161,15 @@ export function Quiz({ track, day, onHome }: { track: Track; day: Day; onHome: (
           {track.unit} {day.day} · {day.title}
         </p>
         <p className="muted small">
-          {index + 1} of {day.questions.length}
+          {index + 1} of {questions.length}
         </p>
       </div>
       <div className="progress" aria-hidden>
-        <span style={{ width: `${(index / day.questions.length) * 100}%` }} />
+        <span style={{ width: `${(index / questions.length) * 100}%` }} />
       </div>
-      <p className="topic-tag">{q.topic}</p>
+      <p className="topic-tag">
+        {q.topic} <span className={`level ${q.level}`}>{q.level}</span>
+      </p>
       <h2 className="q">
         <Code text={q.prompt} />
       </h2>
@@ -218,7 +236,7 @@ export function Quiz({ track, day, onHome }: { track: Track; day: Day; onHome: (
           )}
           <Basis q={q} />
           <button className="btn primary" onClick={next} autoFocus>
-            {index + 1 < day.questions.length ? 'Next question' : 'See results'}
+            {index + 1 < questions.length ? 'Next question' : 'See results'}
           </button>
         </div>
       ) : (

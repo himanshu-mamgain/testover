@@ -45,7 +45,7 @@ export function TrackPage({ track, onStart }: { track: Track; onStart: (n: numbe
               <h3>{d.title}</h3>
               <p className="small">{d.summary}</p>
               <p className="muted small">
-                {d.questions.length} questions · {d.questions.filter((q) => q.kind === 'typed').length} typed{b !== undefined ? ` · best ${b}%` : ''}
+                {d.questions.length} questions · {d.questions.filter((q) => q.level === 'hard').length} hard · {d.questions.filter((q) => q.kind === 'typed').length} typed{b !== undefined ? ` · best ${b}%` : ''}
               </p>
               <button className="btn primary" onClick={() => onStart(d.day)}>
                 {b === undefined ? 'Take the test' : 'Take it again'}

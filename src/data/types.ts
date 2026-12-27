@@ -21,10 +21,16 @@ export interface Basis {
   note?: string
 }
 
+/** How hard a question is. Every test runs easy → medium → hard and has a real share of hard ones. */
+export type Level = 'easy' | 'medium' | 'hard'
+
+export const LEVELS: Level[] = ['easy', 'medium', 'hard']
+
 interface Base {
   id: string
   /** Short topic label, used for the per-topic chart on the results page. */
   topic: string
+  level: Level
   prompt: string
   /** Shown after answering: why the answer is right, in plain words. */
   explain: string
