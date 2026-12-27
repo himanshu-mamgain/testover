@@ -1,10 +1,11 @@
 import { describe, expect, it } from 'vitest'
 import { checkTyped, normalise } from '../check'
 import { DAYS, PLAN } from './index'
+import { TRACKS } from './tracks'
 import { REPORTS } from './reports'
 
 describe('question bank', () => {
-  const all = DAYS.flatMap((d) => d.questions)
+  const all = TRACKS.flatMap((t) => t.tests.flatMap((d) => d.questions))
 
   it('has unique ids', () => {
     expect(new Set(all.map((q) => q.id)).size).toBe(all.length)
@@ -40,6 +41,12 @@ describe('question bank', () => {
 
   it('only lists days that are in the plan', () => {
     for (const d of DAYS) expect(PLAN.find((p) => p.day === d.day)?.title).toBe(d.title)
+    for (const t of TRACKS) for (const d of t.tests) expect(t.plan.some((p) => p.day === d.day), `${t.id} ${d.day}`).toBe(true)
+  })
+
+  it('has unique track ids and a valid source link', () => {
+    expect(new Set(TRACKS.map((t) => t.id)).size).toBe(TRACKS.length)
+    for (const t of TRACKS) if (t.source.url) expect(t.source.url).toMatch(/^https:\/\//)
   })
 })
 

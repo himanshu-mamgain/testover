@@ -24,8 +24,8 @@ function Grid() {
   )
 }
 
-/** Best score for each day of the plan: a bar per day, empty for days not taken yet. */
-export function BestByDayChart({ plan, best, ready }: { plan: PlannedDay[]; best: Map<number, number>; ready: Set<number> }) {
+/** Best score for each test of a track's plan: a bar per test, empty for tests not taken yet. */
+export function BestByTestChart({ plan, best, ready, unit }: { plan: PlannedDay[]; best: Map<number, number>; ready: Set<number>; unit: string }) {
   const slot = innerW / plan.length
   const bar = Math.min(22, slot * 0.66)
   return (
@@ -39,7 +39,7 @@ export function BestByDayChart({ plan, best, ready }: { plan: PlannedDay[]; best
             {v !== undefined ? (
               <>
                 <rect className={v >= 80 ? 'bar good' : v >= 50 ? 'bar ok' : 'bar low'} x={x} y={y(v)} width={bar} height={Math.max(2, y(0) - y(v))} rx={3}>
-                  <title>{`Day ${d.day}: best ${v}%`}</title>
+                  <title>{`${unit} ${d.day}: best ${v}%`}</title>
                 </rect>
                 <text className="bar-label" x={x + bar / 2} y={y(v) - 5} textAnchor="middle">
                   {v}
@@ -47,7 +47,7 @@ export function BestByDayChart({ plan, best, ready }: { plan: PlannedDay[]; best
               </>
             ) : (
               <rect className={ready.has(d.day) ? 'bar todo' : 'bar planned'} x={x} y={y(100)} width={bar} height={innerH} rx={3}>
-                <title>{ready.has(d.day) ? `Day ${d.day}: not taken yet` : `Day ${d.day}: coming soon`}</title>
+                <title>{ready.has(d.day) ? `${unit} ${d.day}: not taken yet` : `${unit} ${d.day}: coming soon`}</title>
               </rect>
             )}
             <text className="axis" x={x + bar / 2} y={H - PAD.bottom + 16} textAnchor="middle">
@@ -57,41 +57,53 @@ export function BestByDayChart({ plan, best, ready }: { plan: PlannedDay[]; best
         )
       })}
       <text className="axis" x={PAD.left + innerW / 2} y={H - 4} textAnchor="middle">
-        Day
+        {unit}
       </text>
     </svg>
   )
 }
 
-/** Every attempt in order, so you can see the trend; one line per day. */
-export function AttemptsChart({ attempts }: { attempts: Attempt[] }) {
+/**
+ * Every attempt in order, so you can see the trend: one line per series (a day within a track,
+ * or a track on the home page). `seriesOf` names the series; `colorOf` can give it a colour.
+ */
+export function AttemptsChart({
+  attempts,
+  seriesOf = (a) => `Day ${a.day}`,
+  colorOf,
+}: {
+  attempts: Attempt[]
+  seriesOf?: (a: Attempt) => string
+  colorOf?: (series: string) => string | undefined
+}) {
   if (attempts.length < 2) return null
   const shown = attempts.slice(-30)
   const step = innerW / Math.max(1, shown.length - 1)
-  const days = [...new Set(shown.map((a) => a.day))].sort((a, b) => a - b)
+  const names = [...new Set(shown.map(seriesOf))]
   return (
     <svg viewBox={`0 0 ${W} ${H}`} className="chart" role="img" aria-label="Score of each attempt">
       <Grid />
-      {days.map((day) => {
-        const pts = shown.map((a, i) => ({ a, i })).filter((p) => p.a.day === day)
+      {names.map((name, n) => {
+        const pts = shown.map((a, i) => ({ a, i })).filter((p) => seriesOf(p.a) === name)
         const d = pts.map((p, k) => `${k ? 'L' : 'M'}${PAD.left + p.i * step},${y(pct(p.a))}`).join(' ')
+        const color = colorOf?.(name)
         return (
-          <g key={day} className={`series s${(day - 1) % 6}`}>
-            {pts.length > 1 && <path d={d} />}
+          <g key={name} className={`series s${n % 6}`} style={color ? { fill: color, stroke: color } : undefined}>
+            {pts.length > 1 && <path d={d} style={color ? { stroke: color } : undefined} />}
             {pts.map((p) => (
-              <circle key={p.a.id} cx={PAD.left + p.i * step} cy={y(pct(p.a))} r={4}>
-                <title>{`Day ${day}, ${new Date(p.a.at).toLocaleDateString()}: ${p.a.score}/${p.a.total} (${pct(p.a)}%)`}</title>
+              <circle key={p.a.id} cx={PAD.left + p.i * step} cy={y(pct(p.a))} r={4} style={color ? { fill: color } : undefined}>
+                <title>{`${name}, ${new Date(p.a.at).toLocaleDateString()}: ${p.a.score}/${p.a.total} (${pct(p.a)}%)`}</title>
               </circle>
             ))}
           </g>
         )
       })}
       <g className="legend">
-        {days.map((day, k) => (
-          <g key={day} className={`series s${(day - 1) % 6}`} transform={`translate(${PAD.left + k * 64}, ${H - 6})`}>
-            <circle cx={0} cy={-4} r={4} />
+        {names.slice(0, 6).map((name, k) => (
+          <g key={name} className={`series s${k % 6}`} transform={`translate(${PAD.left + (k % 3) * 120}, ${H - 6 - Math.floor(k / 3) * 14})`}>
+            <circle cx={0} cy={-4} r={4} style={colorOf?.(name) ? { fill: colorOf(name) } : undefined} />
             <text x={8} y={0}>
-              Day {day}
+              {name}
             </text>
           </g>
         ))}

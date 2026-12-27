@@ -1,9 +1,11 @@
 # testover
 
-Daily Linux and DevOps tests, part of **Studia** (with Structura, Schemata and DSA Atlas). Two halves:
+Tests for everything the owner is learning, part of **Studia** (with Structura, Schemata and DSA Atlas). Two halves:
 
-- **The website** (`src/`, Vite + React + TypeScript): one test a day, multiple choice and typed
-  commands, with charts of your scores. Published to GitHub Pages at
+- **The website** (`src/`, Vite + React + TypeScript): tests in **tracks** (`src/data/tracks.ts`): Linux and
+  DevOps (the career goal, a 14-day plan), System design (Structura), Databases (Schemata) and DSA (DSA Atlas).
+  Multiple choice and typed answers, with charts of your scores per track and overall. Routes:
+  `?track=<id>` and `?track=<id>&test=<n>` (old `?day=<n>` links open the Linux track). Published to GitHub Pages at
   https://himanshu-mamgain.github.io/testover/ by `.github/workflows/pages.yml` (`BASE_PATH=/testover/`).
 - **The terminal labs** (`testover.sh`, `tests/dayNN.sh`): hands-on tasks graded in a sandbox folder.
 
@@ -25,9 +27,15 @@ Daily Linux and DevOps tests, part of **Studia** (with Structura, Schemata and D
   Never push to `main`.
 - Simple English for everything a learner reads. Check anything visual at 390px wide.
 
-## Adding a day
+## Adding a test
 
-1. `src/data/dayNN.ts`: 12 to 15 questions, a mix of `mcq` (4 options; they are shuffled when shown)
+A new track: add it to `TRACKS` with its own `tests` and `plan`. Questions for the Structura, Schemata and
+DSA tracks follow the same rule: a real report for each basis (Structura's `askedAt.json` links are a good start).
+Attempts store `track` (missing means `linux`).
+
+A Linux day:
+
+1. `src/data/dayNN.ts`: 10 to 20 questions, a mix of `mcq` (4 options; they are shuffled when shown)
    and `typed`. Each has a `topic`, an `explain`, often a `sayThis`, and a `basis`.
 2. Register it in `DAYS` in `src/data/index.ts`, with the same title as `PLAN` and the README.
 3. Optionally a terminal lab, `tests/dayNN.sh` (see day01.sh).
