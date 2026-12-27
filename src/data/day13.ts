@@ -1,12 +1,12 @@
-import { builds } from './basis'
+import { asked, builds } from './basis'
 import type { Day } from './types'
 
 const LOG = 'AlphaGrep’s hands-on log filtering and IBM’s 200-status question are both answered with pipes.'
 
 export const day13: Day = {
   day: 13,
-  title: 'Pipes and redirection',
-  summary: '|, >, >>, 2>&1, tee and xargs: chaining tools, saving output and errors, writing as root, and turning a list into commands.',
+  title: 'Pipes, redirection and text processing',
+  summary: '|, >, >>, 2>&1, tee and xargs: chaining tools, saving output and errors, writing as root, turning a list into commands, and text processing with sort, uniq, cut, sed and awk.',
   questions: [
     {
       id: 'd13-streams',
@@ -142,6 +142,61 @@ export const day13: Day = {
       answer: 1,
       explain: '`sort | uniq -c` is the standard counting pattern. `sort -u` gives unique lines without counts.',
       basis: [builds('alphagrep', LOG)],
+    },
+    {
+      id: 'd13-cut',
+      kind: 'typed',
+      topic: 'Text processing',
+      level: 'easy',
+      prompt: 'Type a cut command that prints only the user names (the first field, split by :) from /etc/passwd.',
+      placeholder: 'a command',
+      answer: 'cut -d: -f1 /etc/passwd',
+      accept: [/cut -d ?'?:'? -f ?1 \/etc\/passwd/, /cut -f ?1 -d ?'?:'? \/etc\/passwd/, /awk -F ?'?:'? '\{ ?print \$1 ?\}' \/etc\/passwd/],
+      examples: { right: ['cut -d: -f1 /etc/passwd', "cut -d ':' -f 1 /etc/passwd", "awk -F: '{print $1}' /etc/passwd"], wrong: ['cut -f1 /etc/passwd', 'cut -d: -f2 /etc/passwd', 'cat /etc/passwd'] },
+      explain: '`-d` sets the separator (tab by default) and `-f` picks fields: `-f1,7` gives the name and the shell. cut cannot split on runs of spaces; awk can, which is why log fields use awk.',
+      basis: [asked('wipro', 'Wipro asked the difference between grep, awk and sed.')],
+    },
+    {
+      id: 'd13-sed',
+      kind: 'typed',
+      topic: 'Text processing',
+      level: 'medium',
+      prompt: 'Type a sed command that changes every 8080 to 9090 in config.yml, editing the file in place.',
+      placeholder: 'a command',
+      answer: "sed -i 's/8080/9090/g' config.yml",
+      accept: [/sed -i(?:\.bak)? '?s\/8080\/9090\/g'? config\.yml/],
+      examples: { right: ["sed -i 's/8080/9090/g' config.yml", "sed -i.bak 's/8080/9090/g' config.yml"], wrong: ["sed 's/8080/9090/g' config.yml", "sed -i 's/9090/8080/g' config.yml", "sed -i 's/8080/9090/' config.yml"] },
+      explain: 'Without `-i`, sed only prints the changed text. `-i.bak` keeps a backup first. Run without `-i` to check the result, then add it. On macOS, `-i` needs a suffix: `sed -i \'\'`.',
+      basis: [asked('wipro', 'Wipro asked the difference between grep, awk and sed.')],
+    },
+    {
+      id: 'd13-awk-sum',
+      kind: 'typed',
+      topic: 'Text processing',
+      level: 'hard',
+      prompt: 'In access.log, field 10 is the response size in bytes. Type an awk command that prints the total bytes sent.',
+      placeholder: 'a command',
+      answer: "awk '{sum += $10} END {print sum}' access.log",
+      accept: [/awk '\{ ?(\w+) ?\+= ?\$10;? ?\} ?END ?\{ ?print \1;? ?\}' access\.log/],
+      examples: { right: ["awk '{sum += $10} END {print sum}' access.log", "awk '{ total+=$10 } END { print total }' access.log"], wrong: ["awk '{print $10}' access.log", "awk '{sum += $9} END {print sum}' access.log", "awk 'END {print $10}' access.log"] },
+      explain: 'The first block runs for every line; `END { }` runs once after the last line. Variables start at 0, so no setup is needed. `END {print sum/1024/1024 " MB"}` gives megabytes.',
+      basis: [asked('alphagrep', 'AlphaGrep’s round was hands-on log filtering.'), asked('wipro', 'Wipro asked about awk.')],
+    },
+    {
+      id: 'd13-sort-k',
+      kind: 'mcq',
+      topic: 'Text processing',
+      level: 'hard',
+      prompt: 'sales.csv has lines like north,shoes,1200. Which command sorts it by the third column as numbers, biggest first?',
+      options: [
+        'sort sales.csv',
+        'sort -t, -k3,3 -nr sales.csv',
+        'sort -k3 sales.csv',
+        'sort -n sales.csv',
+      ],
+      answer: 1,
+      explain: '`-t,` sets the separator, `-k3,3` sorts by field 3 only, `-n` compares as numbers (so 900 comes before 1200), `-r` reverses. Without `-n`, "900" sorts after "1200" because 9 > 1.',
+      basis: [asked('alphagrep', 'AlphaGrep’s round was hands-on log and data filtering.')],
     },
   ],
 }
