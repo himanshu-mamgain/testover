@@ -1,0 +1,43 @@
+# testover
+
+Daily Linux and DevOps tests, part of **Studia** (with Structura, Schemata and DSA Atlas). Two halves:
+
+- **The website** (`src/`, Vite + React + TypeScript): one test a day, multiple choice and typed
+  commands, with charts of your scores. Published to GitHub Pages at
+  https://himanshu-mamgain.github.io/testover/ by `.github/workflows/pages.yml` (`BASE_PATH=/testover/`).
+- **The terminal labs** (`testover.sh`, `tests/dayNN.sh`): hands-on tasks graded in a sandbox folder.
+
+## Hard rules
+
+- **Every question is based on a real interview report.** Reports live in `src/data/reports.ts`, each
+  with a link to what a candidate wrote (Glassdoor, LeetCode Discuss, PracHub, a candidate's write-up).
+  A question's `basis` says `asked` (the report asked it, or a close variant) or `builds-to` (you need it
+  to answer a reported question; `note` says how). Never add a company without a link, never from
+  memory or a "commonly asked" list. If the search finds nothing for a topic, don't invent a basis: say so.
+- **Typed answers**: `accept` patterns are matched against the answer after `normalise()` in
+  `src/check.ts` (spaces squeezed, `"` becomes `'`, leading `sudo `/`$ ` and a trailing `;` dropped).
+  Give `examples.right` and `examples.wrong`; `npm test` checks them all.
+- **No backend.** The only server is the Studia account (Supabase): GitHub sign-in on the Studia site and
+  this app's own `app_progress` row (`app = 'testover'`), guarded by row-level security. Keep sign-in a
+  switch (`VITE_REQUIRE_SIGN_IN`): with it off, every page works signed out. Keep `localStorage` keys
+  prefixed `testover:`.
+- **Work on a branch, open a pull request, wait for Check (`ci.yml`), merge it with a merge commit.**
+  Never push to `main`.
+- Simple English for everything a learner reads. Check anything visual at 390px wide.
+
+## Adding a day
+
+1. `src/data/dayNN.ts`: 12 to 15 questions, a mix of `mcq` (4 options; they are shuffled when shown)
+   and `typed`. Each has a `topic`, an `explain`, often a `sayThis`, and a `basis`.
+2. Register it in `DAYS` in `src/data/index.ts`, with the same title as `PLAN` and the README.
+3. Optionally a terminal lab, `tests/dayNN.sh` (see day01.sh).
+4. `npm test`, `npm run build`, then a PR.
+
+## Commands
+
+```bash
+npm install
+npm run dev        # http://localhost:5173
+npm test           # question bank and merge tests
+npm run build      # typecheck + production build
+```

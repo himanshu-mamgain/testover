@@ -1,2 +1,4 @@
 sandbox/
 results.log
+node_modules/
+dist/

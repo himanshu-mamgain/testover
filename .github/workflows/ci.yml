@@ -1,0 +1,26 @@
+# Checks every pull request: the question bank tests, the shell runner's syntax and the
+# GitHub Pages build. Wait for it before merging.
+name: Check
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: bash -n testover.sh && for f in tests/*.sh; do bash -n "$f"; done
+      - run: npm run build
+        env:
+          BASE_PATH: /testover/

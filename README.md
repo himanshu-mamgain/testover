@@ -1,6 +1,14 @@
 # testover
 
-Daily Linux fundamentals tests that run in your terminal.
+Daily Linux and DevOps tests, part of [Studia](https://himanshu-mamgain.github.io/studia/).
+
+**On the web: https://himanshu-mamgain.github.io/testover/** — one test a day, multiple choice and
+typed commands, every question based on a real interview report (linked on the question), with charts
+of your scores. Sign in with your Studia account to keep results on every device.
+
+## In your terminal
+
+Hands-on labs that grade what you do in a practice folder:
 
 ```bash
 git clone https://github.com/himanshu-mamgain/testover.git
@@ -14,8 +22,8 @@ Get new days with `git pull`. Scores are saved locally in `results.log`.
 
 | Day | Topic | Test |
 |-----|-------|------|
-| 1 | Filesystem navigation | ready |
-| 2 | File operations | ready |
+| 1 | Filesystem navigation (web: Linux basics and filesystem navigation) | ready |
+| 2 | File operations (web: file operations, links and inodes) | ready |
 | 3 | Reading files | |
 | 4 | Searching | |
 | 5 | Permissions | |
@@ -28,3 +36,13 @@ Get new days with `git pull`. Scores are saved locally in `results.log`.
 | 12 | Package management | |
 | 13 | Pipes and redirection | |
 | 14 | Bash scripting | |
+
+## Developing the website
+
+```bash
+npm install
+npm run dev     # http://localhost:5173
+npm test
+```
+
+See `CLAUDE.md` for how questions are added.
