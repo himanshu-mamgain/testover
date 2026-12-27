@@ -9,6 +9,7 @@ export const day02: Day = {
       id: 'd2-hard-vs-soft',
       kind: 'mcq',
       topic: 'Links',
+      level: 'medium',
       prompt: 'What is the difference between a hard link and a soft link?',
       options: [
         'A hard link is a copy of the file; a soft link is a shortcut',
@@ -31,6 +32,7 @@ export const day02: Day = {
       id: 'd2-make-soft',
       kind: 'typed',
       topic: 'Links',
+      level: 'easy',
       prompt: 'Type the command that creates a soft link named notes-soft that points to notes.txt.',
       placeholder: 'a command',
       answer: 'ln -s notes.txt notes-soft',
@@ -43,6 +45,7 @@ export const day02: Day = {
       id: 'd2-make-hard',
       kind: 'typed',
       topic: 'Links',
+      level: 'medium',
       prompt: 'Type the command that creates a hard link named notes-hard to notes.txt.',
       placeholder: 'a command',
       answer: 'ln notes.txt notes-hard',
@@ -55,6 +58,7 @@ export const day02: Day = {
       id: 'd2-delete-original',
       kind: 'mcq',
       topic: 'Links',
+      level: 'medium',
       prompt: 'notes.txt has a hard link notes-hard and a soft link notes-soft. You run rm notes.txt. What happens?',
       options: [
         'Both links stop working',
@@ -70,6 +74,7 @@ export const day02: Day = {
       id: 'd2-inode',
       kind: 'mcq',
       topic: 'Inodes',
+      level: 'medium',
       prompt: 'What is an inode?',
       options: [
         'The file’s name and its folder',
@@ -85,6 +90,7 @@ export const day02: Day = {
       id: 'd2-show-inode',
       kind: 'typed',
       topic: 'Inodes',
+      level: 'medium',
       prompt: 'Type a command that lists the files in the current folder with their inode numbers.',
       placeholder: 'a command',
       answer: 'ls -i',
@@ -97,6 +103,7 @@ export const day02: Day = {
       id: 'd2-cross-fs',
       kind: 'mcq',
       topic: 'Links',
+      level: 'hard',
       prompt: 'You want /app/current to point to the directory /app/releases/v2, and later to v3. Which link do you use?',
       options: [
         'A hard link, because it is faster',
@@ -112,6 +119,7 @@ export const day02: Day = {
       id: 'd2-rm-backend',
       kind: 'mcq',
       topic: 'Deleting',
+      level: 'hard',
       prompt: 'Amazon asked: when you run rm -rf, what happens in the backend?',
       options: [
         'The data blocks are overwritten with zeros',
@@ -128,6 +136,7 @@ export const day02: Day = {
       id: 'd2-disk-still-full',
       kind: 'mcq',
       topic: 'Deleting',
+      level: 'hard',
       prompt: 'You delete a 20 GB log file with rm, but df -h still shows the disk as full. What is the most likely reason?',
       options: [
         'df -h only updates once an hour',
@@ -143,6 +152,7 @@ export const day02: Day = {
       id: 'd2-truncate',
       kind: 'typed',
       topic: 'Deleting',
+      level: 'hard',
       prompt: 'The app is still writing to app.log, which is huge. Type a command that empties app.log without deleting it.',
       placeholder: 'a command',
       answer: 'truncate -s 0 app.log',
@@ -155,6 +165,7 @@ export const day02: Day = {
       id: 'd2-delete-old',
       kind: 'typed',
       topic: 'Cleaning up',
+      level: 'hard',
       prompt: 'IBM asked for a script to delete files older than 10 days. Type the one command that deletes files older than 10 days under /var/log/app.',
       placeholder: 'a command',
       answer: 'find /var/log/app -type f -mtime +10 -delete',
@@ -175,6 +186,7 @@ export const day02: Day = {
       id: 'd2-rmdir-vs-rm',
       kind: 'mcq',
       topic: 'Deleting',
+      level: 'easy',
       prompt: 'What is the difference between rmdir trash and rm -r trash?',
       options: [
         'None',
@@ -190,6 +202,7 @@ export const day02: Day = {
       id: 'd2-mv-same-fs',
       kind: 'mcq',
       topic: 'Inodes',
+      level: 'medium',
       prompt: 'You move a 5 GB file with mv to another folder on the same disk. Why is it instant?',
       options: [
         'mv compresses the file first',
@@ -205,6 +218,7 @@ export const day02: Day = {
       id: 'd2-copy-dir',
       kind: 'typed',
       topic: 'Copying',
+      level: 'easy',
       prompt: 'Type the command that copies the directory config, with everything inside it, to config-copy.',
       placeholder: 'a command',
       answer: 'cp -r config config-copy',

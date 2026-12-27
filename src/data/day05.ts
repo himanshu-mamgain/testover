@@ -10,6 +10,7 @@ export const day05: Day = {
       id: 'd5-755',
       kind: 'mcq',
       topic: 'chmod',
+      level: 'easy',
       prompt: 'Wipro asked: what happens when you run chmod 755 deploy.sh?',
       options: [
         'Everyone can read, write and run it',
@@ -25,6 +26,7 @@ export const day05: Day = {
       id: 'd5-600',
       kind: 'typed',
       topic: 'chmod',
+      level: 'medium',
       prompt: 'secrets.env holds a database password. Type the chmod command that lets only its owner read and write it.',
       placeholder: 'a command',
       answer: 'chmod 600 secrets.env',
@@ -37,6 +39,7 @@ export const day05: Day = {
       id: 'd5-750',
       kind: 'typed',
       topic: 'chmod',
+      level: 'medium',
       prompt: 'What number is the permission rwxr-x---? Type the three digits.',
       placeholder: 'three digits',
       answer: '750',
@@ -49,6 +52,7 @@ export const day05: Day = {
       id: 'd5-plus-x',
       kind: 'typed',
       topic: 'chmod',
+      level: 'easy',
       prompt: 'Type the chmod command that adds execute permission for the owner only to backup.sh, leaving the rest as it is.',
       placeholder: 'a command',
       answer: 'chmod u+x backup.sh',
@@ -61,6 +65,7 @@ export const day05: Day = {
       id: 'd5-chown',
       kind: 'typed',
       topic: 'chown',
+      level: 'medium',
       prompt: 'Type the command that makes the user www-data and the group www-data own /srv/app and everything inside it.',
       placeholder: 'a command',
       answer: 'chown -R www-data:www-data /srv/app',
@@ -73,6 +78,7 @@ export const day05: Day = {
       id: 'd5-chmod-chown',
       kind: 'mcq',
       topic: 'chown',
+      level: 'medium',
       prompt: 'JustDial asked: what is the difference between chmod and chown?',
       options: [
         'chmod changes who owns a file; chown changes what they can do',
@@ -88,6 +94,7 @@ export const day05: Day = {
       id: 'd5-umask',
       kind: 'mcq',
       topic: 'umask',
+      level: 'hard',
       prompt: 'What is umask? With the usual umask 022, what permissions does a new file get?',
       options: [
         'umask sets the owner of new files; 022 means user 22',
@@ -103,6 +110,7 @@ export const day05: Day = {
       id: 'd5-sticky',
       kind: 'mcq',
       topic: 'Special bits',
+      level: 'medium',
       prompt: 'What is the sticky bit? ls -ld /tmp shows drwxrwxrwt.',
       options: [
         'It keeps a file in memory',
@@ -118,6 +126,7 @@ export const day05: Day = {
       id: 'd5-setuid',
       kind: 'mcq',
       topic: 'Special bits',
+      level: 'hard',
       prompt: '/usr/bin/passwd is -rwsr-xr-x, owned by root. Why the s, and why does it matter?',
       options: [
         'It is a symlink',
@@ -133,6 +142,7 @@ export const day05: Day = {
       id: 'd5-sudo-tee',
       kind: 'mcq',
       topic: 'sudo',
+      level: 'hard',
       prompt: 'Why does sudo echo "nameserver 1.1.1.1" > /etc/resolv.conf fail with "Permission denied"?',
       options: [
         'echo cannot run with sudo',

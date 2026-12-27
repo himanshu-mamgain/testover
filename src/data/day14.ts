@@ -12,6 +12,7 @@ export const day14: Day = {
       id: 'd14-cleanup',
       kind: 'mcq',
       topic: 'Writing scripts',
+      level: 'hard',
       prompt: 'IBM asked: write a script to delete files older than 10 days. Which one is right?',
       options: [
         '#!/bin/bash\nrm $(ls -t /var/log/app | tail -n 10)',
@@ -28,6 +29,7 @@ export const day14: Day = {
       id: 'd14-shebang',
       kind: 'mcq',
       topic: 'Writing scripts',
+      level: 'easy',
       prompt: 'What does the first line #!/usr/bin/env bash do?',
       options: [
         'It is a comment and does nothing',
@@ -43,6 +45,7 @@ export const day14: Day = {
       id: 'd14-set-e',
       kind: 'mcq',
       topic: 'Writing scripts',
+      level: 'medium',
       prompt: 'What does set -euo pipefail do at the top of a script?',
       options: [
         'Turns on colours',
@@ -58,6 +61,7 @@ export const day14: Day = {
       id: 'd14-arg',
       kind: 'typed',
       topic: 'Variables',
+      level: 'medium',
       prompt: 'You run ./cleanup.sh /var/log/app. Inside the script, which variable holds /var/log/app? Type it.',
       placeholder: 'a variable',
       answer: '$1',
@@ -70,6 +74,7 @@ export const day14: Day = {
       id: 'd14-exit',
       kind: 'mcq',
       topic: 'Conditions',
+      level: 'easy',
       prompt: 'After a command runs, what does $? hold, and what does 0 mean?',
       options: [
         'The process ID; 0 means root',
@@ -85,6 +90,7 @@ export const day14: Day = {
       id: 'd14-if-file',
       kind: 'mcq',
       topic: 'Conditions',
+      level: 'medium',
       prompt: 'Which condition is true only if /etc/app.conf exists and is a regular file?',
       options: ['[ -d /etc/app.conf ]', '[ -f /etc/app.conf ]', '[ -x /etc/app.conf ]', '[ -z /etc/app.conf ]'],
       answer: 1,
@@ -95,6 +101,7 @@ export const day14: Day = {
       id: 'd14-quote',
       kind: 'mcq',
       topic: 'Variables',
+      level: 'hard',
       prompt: 'FILE="my report.txt". Why does rm $FILE fail, and what is right?',
       options: [
         'rm cannot delete .txt files',
@@ -110,6 +117,7 @@ export const day14: Day = {
       id: 'd14-loop',
       kind: 'typed',
       topic: 'Loops',
+      level: 'medium',
       prompt: 'Type a one-line for loop that compresses every .log file in /var/log/app with gzip.',
       placeholder: 'a loop',
       answer: 'for f in /var/log/app/*.log; do gzip "$f"; done',
@@ -122,6 +130,7 @@ export const day14: Day = {
       id: 'd14-cron-line',
       kind: 'typed',
       topic: 'Scheduling',
+      level: 'medium',
       prompt: 'Wipro asked how to schedule a task with cron. Type the crontab line that runs /opt/cleanup.sh every day at 2:00 AM.',
       placeholder: 'a crontab line',
       answer: '0 2 * * * /opt/cleanup.sh',
@@ -134,6 +143,7 @@ export const day14: Day = {
       id: 'd14-disk-alert',
       kind: 'mcq',
       topic: 'Writing scripts',
+      level: 'hard',
       prompt: 'A script must alert when / is more than 80% full. Which line gets the number to compare?',
       options: [
         'USED=$(df -h)',
@@ -149,6 +159,7 @@ export const day14: Day = {
       id: 'd14-run',
       kind: 'typed',
       topic: 'Writing scripts',
+      level: 'easy',
       prompt: 'Type one line that makes cleanup.sh executable and then runs it from the current folder.',
       placeholder: 'a command',
       answer: 'chmod +x cleanup.sh && ./cleanup.sh',

@@ -21,7 +21,7 @@ cd sandbox/day01         # do the tasks here
 
 Get new days with `git pull`. Scores are saved locally in `results.log`.
 
-The Linux and DevOps track (all 14 days are on the web; the terminal has labs for days 1 and 2):
+The Linux and DevOps track: 32 days, 14 of Linux then the DevOps tools. All are on the web, and every test runs from easy to hard; the terminal has labs for days 1 and 2.
 
 | Day | Topic | Web | Lab |
 |-----|-------|-----|-----|
@@ -39,6 +39,24 @@ The Linux and DevOps track (all 14 days are on the web; the terminal has labs fo
 | 12 | Package management | ready | |
 | 13 | Pipes and redirection | ready | |
 | 14 | Bash scripting | ready | |
+| 15 | Git basics | ready | |
+| 16 | Git in a team | ready | |
+| 17 | Docker images | ready | |
+| 18 | Docker containers, volumes and Compose | ready | |
+| 19 | CI/CD and GitHub Actions | ready | |
+| 20 | Jenkins pipelines | ready | |
+| 21 | Revision: Git, Docker and CI | ready | |
+| 22 | AWS core: IAM, EC2 and S3 | ready | |
+| 23 | AWS networking: VPC and load balancers | ready | |
+| 24 | Terraform basics | ready | |
+| 25 | Terraform in a team | ready | |
+| 26 | Kubernetes basics | ready | |
+| 27 | Kubernetes networking and config | ready | |
+| 28 | Kubernetes troubleshooting and scaling | ready | |
+| 29 | Monitoring and logging | ready | |
+| 30 | Ansible and configuration management | ready | |
+| 31 | Releases and incidents | ready | |
+| 32 | Final revision: real scenarios | ready | |
 
 ## Developing the website
 

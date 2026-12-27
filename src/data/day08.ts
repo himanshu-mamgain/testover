@@ -10,6 +10,7 @@ export const day08: Day = {
       id: 'd8-zombie',
       kind: 'mcq',
       topic: 'Process states',
+      level: 'medium',
       prompt: 'Verizon and Micron asked: what is a zombie process, and how do you deal with it?',
       options: [
         'A process using 100% CPU; kill -9 it',
@@ -26,6 +27,7 @@ export const day08: Day = {
       id: 'd8-orphan',
       kind: 'mcq',
       topic: 'Process states',
+      level: 'hard',
       prompt: 'A parent process dies while its child is still running. What happens to the child?',
       options: [
         'It dies too',
@@ -41,6 +43,7 @@ export const day08: Day = {
       id: 'd8-top-mem',
       kind: 'typed',
       topic: 'CPU and memory',
+      level: 'medium',
       prompt: 'Wipro asked how to identify the top memory-consuming processes. Type a ps command that lists processes sorted by memory use, biggest first, showing the top few.',
       placeholder: 'a command',
       answer: 'ps aux --sort=-%mem | head',
@@ -53,6 +56,7 @@ export const day08: Day = {
       id: 'd8-cpu',
       kind: 'typed',
       topic: 'CPU and memory',
+      level: 'easy',
       prompt: 'Verizon asked how you identify the CPU usage of the server. Type the command that shows live CPU and memory use per process.',
       placeholder: 'a command',
       answer: 'top',
@@ -65,6 +69,7 @@ export const day08: Day = {
       id: 'd8-load',
       kind: 'mcq',
       topic: 'CPU and memory',
+      level: 'hard',
       prompt: 'uptime shows load average: 6.10, 5.80, 3.20 on a machine with 4 CPU cores. What does it mean?',
       options: [
         'The CPU is at 6%',
@@ -80,6 +85,7 @@ export const day08: Day = {
       id: 'd8-pgrep',
       kind: 'typed',
       topic: 'Finding processes',
+      level: 'easy',
       prompt: 'Type a command that prints the PIDs of every nginx process.',
       placeholder: 'a command',
       answer: 'pgrep nginx',
@@ -92,6 +98,7 @@ export const day08: Day = {
       id: 'd8-kill',
       kind: 'mcq',
       topic: 'Signals',
+      level: 'medium',
       prompt: 'What is the difference between kill 4120 and kill -9 4120?',
       options: [
         'None',
@@ -107,6 +114,7 @@ export const day08: Day = {
       id: 'd8-multitask',
       kind: 'mcq',
       topic: 'Scheduling',
+      level: 'easy',
       prompt: 'Verizon asked: what is multitasking?',
       options: [
         'Running programs on several computers',
@@ -122,6 +130,7 @@ export const day08: Day = {
       id: 'd8-user-kernel',
       kind: 'mcq',
       topic: 'Process states',
+      level: 'hard',
       prompt: 'AWS asked the difference between a user process and an OS process. Which is right?',
       options: [
         'There is none',
@@ -137,6 +146,7 @@ export const day08: Day = {
       id: 'd8-nohup',
       kind: 'typed',
       topic: 'Background jobs',
+      level: 'medium',
       prompt: 'Type a command that runs ./backup.sh in the background so it keeps running after you log out, writing its output to backup.log.',
       placeholder: 'a command',
       answer: 'nohup ./backup.sh > backup.log 2>&1 &',

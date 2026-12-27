@@ -22,7 +22,7 @@ export const TRACKS: Track[] = [
   {
     id: 'linux',
     name: 'Linux and DevOps',
-    blurb: 'A 14-day Linux fundamentals plan for the move into DevOps: from the file tree to Bash scripts.',
+    blurb: 'A 32-day plan for the move into DevOps: 14 days of Linux, then Git, Docker, CI/CD, Jenkins, AWS, Terraform, Kubernetes, monitoring, Ansible and releases. Every test runs from easy to hard.',
     color: '#fb923c',
     source: { label: 'Career goal: DevOps engineer' },
     unit: 'Day',
