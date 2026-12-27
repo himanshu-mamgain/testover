@@ -1,4 +1,4 @@
-import { builds } from './basis'
+import { asked, builds } from './basis'
 import type { Day } from './types'
 
 const TERM = 'AlphaGrep’s DevOps round was hands-on in a shared terminal: you have to move around without thinking.'
@@ -319,6 +319,38 @@ export const day01: Day = {
       explain: 'This one answer covers shell, process and kernel at once. `fork` copies the shell into a new process; `exec` replaces that copy with the ls program. `type ls` shows whether a command is a program, a builtin (like `cd`) or an alias.',
       sayThis: '"The shell parses and finds the program, fork-exec makes the process, and the program talks to the kernel through system calls."',
       basis: [builds('justdial', 'JustDial asked what the shell, a process and the kernel are: this question joins all three.')],
+    },
+    {
+      id: 'd1-dirs',
+      kind: 'mcq',
+      topic: 'File tree',
+      level: 'easy',
+      prompt: 'AlphaGrep asked about the file system layout. Where do you look for each of these on a server?',
+      options: [
+        'Everything is in /root',
+        'Settings in /etc (nginx in /etc/nginx), logs in /var/log, users’ files in /home/<name>, installed programs in /usr/bin, temporary files in /tmp, and running processes and kernel details in /proc',
+        'Logs in /etc, settings in /var',
+        'Programs in /home, users in /usr',
+      ],
+      answer: 1,
+      explain: 'Learn these six and you can find your way on any Linux server. /var means "variable": data that grows, such as logs, caches, mail and databases (/var/lib/mysql).',
+      basis: [asked('alphagrep')],
+    },
+    {
+      id: 'd1-proc',
+      kind: 'mcq',
+      topic: 'File tree',
+      level: 'medium',
+      prompt: 'What is /proc, and what does cat /proc/4120/status show?',
+      options: [
+        'A folder of saved programs',
+        'A virtual filesystem the kernel makes on the fly: nothing in it is on disk. /proc/4120 is process 4120 (its status, open files in fd/, command line in cmdline); /proc/cpuinfo and /proc/meminfo describe the machine',
+        'A backup of /etc',
+        'The folder where processes write their logs',
+      ],
+      answer: 1,
+      explain: 'ps, top and free read /proc for you. `ls -l /proc/4120/fd` lists the files a process has open, and `cat /proc/loadavg` gives the load average.',
+      basis: [asked('alphagrep', 'AlphaGrep asked about the file system layout.'), builds('justdial', 'JustDial asked what a process and the kernel are: /proc is where the kernel shows them.')],
     },
   ],
 }

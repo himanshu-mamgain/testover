@@ -30,18 +30,18 @@ The Linux and DevOps track: 32 days, 14 of Linux then the DevOps tools. All are 
 |-----|-------|-----|-----|
 | 1 | Linux basics and filesystem navigation | ready | ready |
 | 2 | File operations, links and inodes | ready | ready |
-| 3 | Reading files | ready | |
+| 3 | Reading and editing files | ready | |
 | 4 | Searching | ready | |
 | 5 | Permissions | ready | |
 | 6 | Users and groups | ready | |
 | 7 | Revision and practice | ready | |
 | 8 | Processes | ready | |
 | 9 | Services and logs | ready | |
-| 10 | Networking | ready | |
+| 10 | Networking and file transfer | ready | |
 | 11 | Disk and memory | ready | |
 | 12 | Package management | ready | |
-| 13 | Pipes and redirection | ready | |
-| 14 | Bash scripting | ready | |
+| 13 | Pipes, redirection and text processing | ready | |
+| 14 | Environment, Bash scripting and cron | ready | |
 | 15 | Git basics | ready | |
 | 16 | Git in a team | ready | |
 | 17 | Docker images | ready | |
