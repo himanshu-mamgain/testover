@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { AccountButton } from '../account/AccountButton'
 import { testOf, trackById } from '../data/tracks'
+import { InstallButton } from '../pwa/InstallButton'
 import { AppSwitcher } from './AppSwitcher'
 import { Home } from './Home'
 import { Quiz } from './Quiz'
@@ -64,6 +65,7 @@ export function App() {
           testover
         </a>
         <div className="bar-actions">
+          <InstallButton />
           <AppSwitcher />
           <AccountButton />
         </div>

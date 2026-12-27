@@ -8,6 +8,10 @@ Tests for everything the owner is learning, part of **Studia** (with Structura, 
   Multiple choice and typed answers, with charts of your scores per track and overall. Routes:
   `?track=<id>` and `?track=<id>&test=<n>` (old `?day=<n>` links open the Linux track). Published to GitHub Pages at
   https://himanshu-mamgain.github.io/testover/ by `.github/workflows/pages.yml` (`BASE_PATH=/testover/`).
+- **An installable app** (PWA): `vite-plugin-pwa` in `vite.config.ts` makes the manifest and a service worker
+  that precaches the whole site, so every test opens offline; icons are made from `public/favicon.svg` by
+  `pwa-assets.config.ts`. `src/pwa/InstallButton.tsx` shows Install in the top bar (the browser's dialog on
+  Android and desktop; Share → Add to Home Screen steps on iPad and iPhone). Progress made offline syncs later.
 - **The terminal labs** (`testover.sh`, `tests/dayNN.sh`): hands-on tasks graded in a sandbox folder.
 
 ## Hard rules

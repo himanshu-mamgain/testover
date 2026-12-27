@@ -7,6 +7,9 @@ system design from Structura, databases from Schemata, DSA from DSA Atlas), mult
 typed answers, every question based on a real interview report (linked on the question), with charts
 of your scores. Sign in with your Studia account to keep results on every device.
 
+**Install it** on a tablet, phone or computer: tap **Install** in the top bar. On an iPad or iPhone, open the
+site in Safari, tap Share, then **Add to Home Screen**. The installed app opens full screen and works offline.
+
 ## In your terminal
 
 Hands-on labs that grade what you do in a practice folder:
