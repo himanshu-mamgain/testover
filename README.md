@@ -7,6 +7,10 @@ system design from Structura, databases from Schemata, DSA from DSA Atlas), mult
 typed answers, every question based on a real interview report (linked on the question), with charts
 of your scores. Sign in with your Studia account to keep results on every device.
 
+**Practice bank**: 2,150 DevOps interview questions with answers as flashcards, from
+[NotHarshhaa/DevOps-Interview-Questions](https://github.com/NotHarshhaa/DevOps-Interview-Questions) (MIT). Mark each
+*Knew it* or *Review again*; cards to review come back after the new ones. Refresh with `node scripts/bank.mjs <clone>`.
+
 **Install it** on a tablet, phone or computer: tap **Install** in the top bar. On an iPad or iPhone, open the
 site in Safari, tap Share, then **Add to Home Screen**. The installed app opens full screen and works offline.
 

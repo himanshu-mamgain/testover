@@ -1,13 +1,15 @@
 import { useSyncExternalStore } from 'react'
+import { BANK, BANK_TOTAL } from '../data/bank'
 import { TRACKS, trackById } from '../data/tracks'
 import { attemptsOf, bestByTest, getProgress, pctOf, subscribe, trackOf } from '../progress'
 import { AttemptsChart } from './Chart'
 
 /** All tracks: what you are testing yourself on, and how it is going. */
-export function Home({ onTrack }: { onTrack: (id: string) => void }) {
+export function Home({ onTrack, onBank }: { onTrack: (id: string) => void; onBank: () => void }) {
   const progress = useSyncExternalStore(subscribe, getProgress)
   const taken = progress.attempts.length
   const avg = taken ? Math.round(progress.attempts.reduce((s, a) => s + pctOf(a), 0) / taken) : 0
+  const known = Object.values(progress.cards ?? {}).filter((c) => c.s === 'knew').length
   const questions = TRACKS.reduce((s, t) => s + t.tests.reduce((n, d) => n + d.questions.length, 0), 0)
   return (
     <>
@@ -80,6 +82,22 @@ export function Home({ onTrack }: { onTrack: (id: string) => void }) {
             </article>
           )
         })}
+      </section>
+
+      <h2 className="section-title">Practice bank</h2>
+      <section className="card bank-card">
+        <h3>DevOps flashcards</h3>
+        <p className="small">
+          {BANK_TOTAL.toLocaleString('en-IN')} interview questions with answers in {BANK.topics.length} topics (Linux, Git, containers and Kubernetes, CI/CD, cloud, IaC, monitoring,
+          networking and security, scripting). A study list to drill between tests.
+        </p>
+        <div className="meter" aria-label={`${known} of ${BANK_TOTAL} known`}>
+          <span style={{ width: `${(known / BANK_TOTAL) * 100}%`, background: 'var(--accent)' }} />
+        </div>
+        <p className="muted small">{known} known so far</p>
+        <button className="btn primary" onClick={onBank}>
+          Open flashcards
+        </button>
       </section>
     </>
   )

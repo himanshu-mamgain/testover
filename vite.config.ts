@@ -29,7 +29,7 @@ export default defineConfig({
         shortcuts: [{ name: 'Linux and DevOps', short_name: 'DevOps', url: `${base}?track=linux` }],
       },
       workbox: {
-        globPatterns: ['**/*.{js,css,html,svg,png,ico,woff2}'],
+        globPatterns: ['**/*.{js,css,html,svg,png,ico,woff2,txt}'],
         // Routes are query strings on one page, so every navigation is the app shell.
         navigateFallback: `${base}index.html`,
         cleanupOutdatedCaches: true,

@@ -1,0 +1,73 @@
+{
+  "source": "https://github.com/NotHarshhaa/DevOps-Interview-Questions",
+  "commit": "5081cf61629271e8e723d655db2f58a41ba1f993",
+  "licence": "MIT",
+  "topics": [
+    {
+      "id": "automation-scripting",
+      "name": "Automation & Scripting",
+      "count": 200,
+      "url": "https://github.com/NotHarshhaa/DevOps-Interview-Questions/tree/5081cf61629271e8e723d655db2f58a41ba1f993/automation-scripting"
+    },
+    {
+      "id": "best-practices",
+      "name": "DevOps Best Practices & Architecture Patterns",
+      "count": 100,
+      "url": "https://github.com/NotHarshhaa/DevOps-Interview-Questions/tree/5081cf61629271e8e723d655db2f58a41ba1f993/best-practices"
+    },
+    {
+      "id": "ci-cd",
+      "name": "CI/CD & GitOps",
+      "count": 200,
+      "url": "https://github.com/NotHarshhaa/DevOps-Interview-Questions/tree/5081cf61629271e8e723d655db2f58a41ba1f993/ci-cd"
+    },
+    {
+      "id": "cloud",
+      "name": "Cloud Computing & Architecture",
+      "count": 250,
+      "url": "https://github.com/NotHarshhaa/DevOps-Interview-Questions/tree/5081cf61629271e8e723d655db2f58a41ba1f993/cloud"
+    },
+    {
+      "id": "containers",
+      "name": "Containers & Kubernetes",
+      "count": 250,
+      "url": "https://github.com/NotHarshhaa/DevOps-Interview-Questions/tree/5081cf61629271e8e723d655db2f58a41ba1f993/containers"
+    },
+    {
+      "id": "core-concepts",
+      "name": "Core Concepts - DevOps, SRE & Platform Engineering",
+      "count": 200,
+      "url": "https://github.com/NotHarshhaa/DevOps-Interview-Questions/tree/5081cf61629271e8e723d655db2f58a41ba1f993/core-concepts"
+    },
+    {
+      "id": "infrastructure-as-code",
+      "name": "Infrastructure as Code (IaC)",
+      "count": 200,
+      "url": "https://github.com/NotHarshhaa/DevOps-Interview-Questions/tree/5081cf61629271e8e723d655db2f58a41ba1f993/infrastructure-as-code"
+    },
+    {
+      "id": "linux-system-admin",
+      "name": "Linux & System Administration",
+      "count": 200,
+      "url": "https://github.com/NotHarshhaa/DevOps-Interview-Questions/tree/5081cf61629271e8e723d655db2f58a41ba1f993/linux-system-admin"
+    },
+    {
+      "id": "monitoring-logging",
+      "name": "Monitoring, Logging & Observability",
+      "count": 200,
+      "url": "https://github.com/NotHarshhaa/DevOps-Interview-Questions/tree/5081cf61629271e8e723d655db2f58a41ba1f993/monitoring-logging"
+    },
+    {
+      "id": "networking-security",
+      "name": "Networking & DevSecOps",
+      "count": 200,
+      "url": "https://github.com/NotHarshhaa/DevOps-Interview-Questions/tree/5081cf61629271e8e723d655db2f58a41ba1f993/networking-security"
+    },
+    {
+      "id": "version-control",
+      "name": "Git & Version Control",
+      "count": 150,
+      "url": "https://github.com/NotHarshhaa/DevOps-Interview-Questions/tree/5081cf61629271e8e723d655db2f58a41ba1f993/version-control"
+    }
+  ]
+}

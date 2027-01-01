@@ -18,4 +18,17 @@ describe('mergeProgress', () => {
   it('works with no account copy yet', () => {
     expect(mergeProgress({ version: 1, attempts: [at('a', 1)] }, undefined).attempts).toHaveLength(1)
   })
+  it('keeps the newest flashcard mark from either device', () => {
+    const phone = { version: 1 as const, attempts: [], cards: { 'ci-cd-1': { s: 'knew' as const, at: 5 }, 'ci-cd-2': { s: 'review' as const, at: 1 } } }
+    const laptop = { version: 1 as const, attempts: [], cards: { 'ci-cd-1': { s: 'review' as const, at: 9 }, 'cloud-3': { s: 'knew' as const, at: 2 } } }
+    const m = mergeProgress(phone, laptop).cards!
+    expect(m['ci-cd-1'].s).toBe('review')
+    expect(m['ci-cd-2'].s).toBe('review')
+    expect(m['cloud-3'].s).toBe('knew')
+    expect(stable(mergeProgress(phone, laptop))).toBe(stable(mergeProgress(laptop, phone)))
+  })
+  it('reads progress saved before the bank existed', () => {
+    const old = { version: 1 as const, attempts: [at('a', 1)] }
+    expect(mergeProgress(old, undefined).cards).toEqual({})
+  })
 })
