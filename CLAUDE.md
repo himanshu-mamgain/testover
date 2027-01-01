@@ -8,6 +8,12 @@ Tests for everything the owner is learning, part of **Studia** (with Structura, 
   Multiple choice and typed answers, with charts of your scores per track and overall. Routes:
   `?track=<id>` and `?track=<id>&test=<n>` (old `?day=<n>` links open the Linux track). Published to GitHub Pages at
   https://himanshu-mamgain.github.io/testover/ by `.github/workflows/pages.yml` (`BASE_PATH=/testover/`).
+- **The practice bank** (`src/data/bank/`, `src/ui/Bank.tsx`, routes `?bank` and `?bank=<topic>`): 2,150 DevOps
+  interview questions with answers as flashcards (Knew it / Review again, kept in the progress row as `cards`, newest
+  mark wins on merge). Copied from [NotHarshhaa/DevOps-Interview-Questions](https://github.com/NotHarshhaa/DevOps-Interview-Questions)
+  (MIT per its README; notice in `public/licenses/`) by `scripts/bank.mjs` from a pinned commit: refresh by re-running it.
+  It is a study list, **not** interview reports, so the real-report rule applies to tests, not to the bank; never mix
+  bank questions into the tests. Keep its credit visible on the bank pages.
 - **An installable app** (PWA): `vite-plugin-pwa` in `vite.config.ts` makes the manifest and a service worker
   that precaches the whole site, so every test opens offline; icons are made from `public/favicon.svg` by
   `pwa-assets.config.ts`. `src/pwa/InstallButton.tsx` shows Install in the top bar (the browser's dialog on

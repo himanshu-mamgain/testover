@@ -18,19 +18,28 @@ export interface Attempt {
   byTopic: Record<string, [number, number]>
 }
 
+/** A practice-bank flashcard you marked: "knew" it, or want to "review" it again. */
+export interface Card {
+  s: 'knew' | 'review'
+  /** When you marked it (ms since 1970): the newest mark wins when devices merge. */
+  at: number
+}
+
 export interface Progress {
   version: 1
   attempts: Attempt[]
+  /** Practice-bank marks by question id. Missing in progress saved before the bank existed. */
+  cards?: Record<string, Card>
 }
 
 const KEY = 'testover:progress:v1'
-const empty = (): Progress => ({ version: 1, attempts: [] })
+const empty = (): Progress => ({ version: 1, attempts: [], cards: {} })
 
 function read(): Progress {
   try {
     const raw = localStorage.getItem(KEY)
     const p = raw ? (JSON.parse(raw) as Progress) : null
-    return p?.version === 1 && Array.isArray(p.attempts) ? p : empty()
+    return p?.version === 1 && Array.isArray(p.attempts) ? { ...p, cards: p.cards ?? {} } : empty()
   } catch {
     return empty()
   }
@@ -57,7 +66,11 @@ export function setProgress(next: Progress) {
 }
 
 export function addAttempt(attempt: Attempt) {
-  setProgress({ version: 1, attempts: [...current.attempts, attempt] })
+  setProgress({ ...current, attempts: [...current.attempts, attempt] })
+}
+
+export function markCard(id: string, s: Card['s']) {
+  setProgress({ ...current, cards: { ...current.cards, [id]: { s, at: Date.now() } } })
 }
 
 /** Another tab changed it. */
